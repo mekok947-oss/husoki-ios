@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -17,7 +17,7 @@ jobs:
         run: |
           xcodebuild \
             -project ios/MusiqiImtahani.xcodeproj \
-            -target MusiqiImtahani \
+            -scheme MusiqiImtahani \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
