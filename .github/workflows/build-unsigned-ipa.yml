@@ -17,7 +17,7 @@ jobs:
         run: |
           xcodebuild \
             -project ios/MusiqiImtahani.xcodeproj \
-            -scheme MusiqiImtahani \
+            -target MusiqiImtahani \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -25,6 +25,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
             build
 
       - name: Package unsigned IPA
