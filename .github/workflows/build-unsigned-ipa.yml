@@ -1,0 +1,43 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Build iOS app without signing
+        run: |
+          xcodebuild \
+            -project ios/MusiqiImtahani.xcodeproj \
+            -scheme MusiqiImtahani \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/Build/Products/Release-iphoneos/MusiqiImtahani.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry "$GITHUB_WORKSPACE/MusiqiImtahani-unsigned.ipa" Payload
+
+      - name: Make IPA available for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusiqiImtahani-unsigned-IPA
+          path: MusiqiImtahani-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

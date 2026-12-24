@@ -1,0 +1,20 @@
+{
+  "name": "Musiqi Sertifikasiya İmtahanı",
+  "short_name": "Musiqi İmtahanı",
+  "description": "Tar, kamança, xanəndəlik və musiqi nəzəriyyəsi üzrə Azərbaycan dilində imtahan tətbiqi",
+  "lang": "az",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#6d5dfc",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
