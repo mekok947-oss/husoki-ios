@@ -4,10 +4,10 @@ Bu iPhone/iPad layihəsi imzalanmamış IPA-nı GitHub Actions-ın macOS runner-
 
 ## GitHub Actions ilə imzalanmamış IPA yaratmaq
 
-1. `ios` qovluğunun içindəkiləri GitHub repository-sinin əsas qovluğuna yüklə. `.github/workflows/build-unsigned-ipa.yml` faylının həmin repository-də bu yolda olduğuna əmin ol: `.github/workflows/build-unsigned-ipa.yml`.
+1. `.github/workflows/build-ipa.yml` faylı repository-nin əsas qovluğunda olmalıdır.
 2. Repository-də **Actions** bölməsini aç.
-3. **Build unsigned iOS IPA** workflow-unu seç və **Run workflow** düyməsinə bas.
-4. Workflow bitdikdən sonra həmin run səhifəsindəki **Artifacts** bölməsindən `MusiqiImtahani-unsigned-IPA` faylını endir, ZIP-i aç və içindəki `.ipa` faylını eSign ilə imzala.
+3. **Build unsigned iOS IPA** workflow-unu seç və **Run workflow** düyməsinə bas. `main` branch-ə push ediləndə də avtomatik işləyir.
+4. Workflow uğurla bitdikdən sonra run səhifəsindəki **Artifacts** bölməsindən `MusiqiImtahani-unsigned-IPA` faylını endir, ZIP-i aç və içindəki `.ipa` faylını eSign ilə imzala.
 
 GitHub repository-si yaratmaq və faylları yükləmək üçün kompüter brauzeri və ya GitHub Desktop istifadə edə bilərsən.
 
