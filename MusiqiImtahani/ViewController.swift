@@ -26,7 +26,13 @@ final class ViewController: UIViewController {
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
 
-        if let page = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Resources/www") {
+#if SWIFT_PACKAGE
+        let appBundle = Bundle.module
+#else
+        let appBundle = Bundle.main
+#endif
+        if let page = appBundle.url(forResource: "index", withExtension: "html", subdirectory: "www")
+            ?? appBundle.url(forResource: "index", withExtension: "html", subdirectory: "Resources/www") {
             webView.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
         } else {
             showMissingContentError()

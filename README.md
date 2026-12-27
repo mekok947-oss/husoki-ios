@@ -2,6 +2,8 @@
 
 Bu iPhone/iPad layihəsi imzalanmamış IPA-nı GitHub Actions-ın macOS runner-i ilə yarada bilər. Öz kompüterində Mac/Xcode lazım deyil, amma GitHub hesabı və layihəni GitHub repository-sinə yükləmək lazımdır.
 
+Layihəyə Linux-da SwiftPM ilə build üçün `Package.swift` də əlavə olunub. `ipeddle` Xcode layihələrini birbaşa build etmir; bu manifest UIKit mənbələrini SwiftPM-ə təqdim edir. `ipeddle setup` iOS SDK tələb edir. SDK-nı yalnız Apple-ın lisenziya şərtlərinə uyğun mənbədən əldə edib istifadə et; burada SDK endirilməyib və Linux build təsdiqlənməyib.
+
 ## GitHub Actions ilə imzalanmamış IPA yaratmaq
 
 1. `.github/workflows/build-ipa.yml` faylı repository-nin əsas qovluğunda olmalıdır.

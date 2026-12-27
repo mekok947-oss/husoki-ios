@@ -1,0 +1,8 @@
+[app]
+product = "MusiqiImtahani"
+bundle-id = "az.music.exam.ios"
+display-name = "Musiqi İmtahanı"
+version = "1.0"
+build = "1"
+info-plist = "MusiqiImtahani/Info.plist"
+device-family = ["iphone", "ipad"]
